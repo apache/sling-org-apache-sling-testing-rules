@@ -16,7 +16,6 @@
  * specific language governing permissions and limitations
  * under the License.
  */
-
 package org.apache.sling.testing.junit.rules;
 
 import java.io.PrintWriter;
@@ -71,10 +70,9 @@ public class RemoteLogDumperRule extends TestWatcher {
     private SlingClient slingClient = null;
     private Instance instance = null;
 
-    public RemoteLogDumperRule() {
-    }
+    public RemoteLogDumperRule() {}
 
-    public RemoteLogDumperRule (Instance instance) {
+    public RemoteLogDumperRule(Instance instance) {
         this.instance = instance;
     }
 
@@ -120,18 +118,23 @@ public class RemoteLogDumperRule extends TestWatcher {
 
         if (slingClient != null) {
             try {
-                SlingHttpResponse response = slingClient.doGet(SERVLET_PATH, URLParameterBuilder.create()
-                        .add(TEST_CLASS_HEADER, description.getClassName())
-                        .add(TEST_NAME_HEADER, description.getMethodName())
-                        .getList(),
+                SlingHttpResponse response = slingClient.doGet(
+                        SERVLET_PATH,
+                        URLParameterBuilder.create()
+                                .add(TEST_CLASS_HEADER, description.getClassName())
+                                .add(TEST_NAME_HEADER, description.getMethodName())
+                                .getList(),
                         200);
                 String msg = response.getSlingMessage();
                 if (msg != null) {
                     pw.println(msg);
                 }
 
-                LOG.info("=============== Logs from server {} for {}===================\n{}",
-                        slingClient.getUrl(), description.getMethodName(), response.getContent());
+                LOG.info(
+                        "=============== Logs from server {} for {}===================\n{}",
+                        slingClient.getUrl(),
+                        description.getMethodName(),
+                        response.getContent());
                 LOG.info("========================================================");
             } catch (Throwable t) {
                 LOG.debug("Error occurred while fetching test logs from server [{}]: {}", slingClient.getUrl(), t);

@@ -1,37 +1,40 @@
 /*
- * Licensed to the Apache Software Foundation (ASF) under one or more
- * contributor license agreements. See the NOTICE file distributed with this
- * work for additional information regarding copyright ownership. The ASF
- * licenses this file to You under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *   http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
- * License for the specific language governing permissions and limitations under
- * the License.
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
  */
 package org.apache.sling.testing.junit.rules;
 
-import org.apache.sling.testing.junit.rules.annotation.IgnoreIf;
-import org.apache.sling.testing.junit.rules.annotation.IgnoreIfProperties;
-import org.apache.sling.testing.junit.rules.annotation.IgnoreIfProperty;
-import org.apache.sling.testing.junit.rules.util.Match;
-import org.apache.sling.testing.junit.rules.util.IgnoreTestsConfig;
-import org.junit.AssumptionViolatedException;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.Description;
-import org.junit.runners.model.Statement;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.junit.rules.TestRule;
 import java.lang.reflect.Constructor;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
+import org.apache.sling.testing.junit.rules.annotation.IgnoreIf;
+import org.apache.sling.testing.junit.rules.annotation.IgnoreIfProperties;
+import org.apache.sling.testing.junit.rules.annotation.IgnoreIfProperty;
+import org.apache.sling.testing.junit.rules.util.IgnoreTestsConfig;
+import org.apache.sling.testing.junit.rules.util.Match;
+import org.junit.AssumptionViolatedException;
+import org.junit.experimental.categories.Category;
+import org.junit.rules.TestRule;
+import org.junit.runner.Description;
+import org.junit.runners.model.Statement;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FilterRule implements TestRule {
     private static final Logger LOG = LoggerFactory.getLogger(FilterRule.class);
@@ -93,10 +96,11 @@ public class FilterRule implements TestRule {
             return emptyStatement(match.getReason());
         }
 
-       // filterCategory processing
+        // filterCategory processing
         List<String> filteredCategories;
         if (System.getProperty(CATEGORY_PROPERTY) != null) {
-            filteredCategories = Arrays.asList(System.getProperty(CATEGORY_PROPERTY).split(","));
+            filteredCategories =
+                    Arrays.asList(System.getProperty(CATEGORY_PROPERTY).split(","));
         } else {
             filteredCategories = defaultCategories;
         }
@@ -129,7 +133,8 @@ public class FilterRule implements TestRule {
 
             if (!categorySelected) {
                 // No @Category from Test is in CATEGORY_PROPERTY (which should be executed), so skip
-                return emptyStatement("Test has no category in (" + INCLUDE_CATEGORY_PROPERTY + "=true): '" + filteredCategories + "'");
+                return emptyStatement("Test has no category in (" + INCLUDE_CATEGORY_PROPERTY + "=true): '"
+                        + filteredCategories + "'");
             }
         }
 

@@ -1,27 +1,22 @@
 /*
- * Licensed to the Apache Software Foundation (ASF) under one or more
- * contributor license agreements. See the NOTICE file distributed with this
- * work for additional information regarding copyright ownership. The ASF
- * licenses this file to You under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *   http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
- * License for the specific language governing permissions and limitations under
- * the License.
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
  */
 package org.apache.sling.testing.junit.rules.instance;
-
-
-import org.apache.sling.testing.clients.ClientException;
-import org.apache.sling.testing.clients.SlingClient;
-import org.apache.sling.testing.clients.instance.InstanceConfiguration;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -30,12 +25,17 @@ import java.net.URI;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.apache.sling.testing.clients.ClientException;
+import org.apache.sling.testing.clients.SlingClient;
+import org.apache.sling.testing.clients.instance.InstanceConfiguration;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 public abstract class AbstractInstance implements Instance {
 
     private static final Logger LOG = LoggerFactory.getLogger(AbstractInstance.class);
     // Caches a client
     private final Map<String, SlingClient> clientsCache = new ConcurrentHashMap<>(1);
-
 
     /**
      * Customizes the builder and returns it. Default implementation does nothing to the builder.
@@ -52,11 +52,12 @@ public abstract class AbstractInstance implements Instance {
      * {@inheritDoc}
      */
     @Override
-    public <T extends SlingClient> T newClient(Class<T> clientClass, String user, String pass, BuilderCustomizer... customizers) {
+    public <T extends SlingClient> T newClient(
+            Class<T> clientClass, String user, String pass, BuilderCustomizer... customizers) {
         InstanceConfiguration configuration = getConfiguration();
         try {
             T.InternalBuilder<T> builder = getBuilder(clientClass, configuration.getUrl(), user, pass);
-            for (BuilderCustomizer customizer: customizers) {
+            for (BuilderCustomizer customizer : customizers) {
                 builder = customizer.customize(builder);
             }
             T client = builder.build().adaptTo(clientClass);
@@ -95,7 +96,8 @@ public abstract class AbstractInstance implements Instance {
         }
     }
 
-    protected <B extends SlingClient.InternalBuilder, T extends SlingClient> B getBuilder(Class<T> clientClass, URI url, String user, String password) {
+    protected <B extends SlingClient.InternalBuilder, T extends SlingClient> B getBuilder(
+            Class<T> clientClass, URI url, String user, String password) {
         Class<B> builderClass = getBuilderClass(clientClass);
         B builder;
 
@@ -119,7 +121,11 @@ public abstract class AbstractInstance implements Instance {
      */
     @Override
     public SlingClient newAdminClient(BuilderCustomizer... customizers) {
-        return newClient(SlingClient.class, getConfiguration().getAdminUser(), getConfiguration().getAdminPassword(), customizers);
+        return newClient(
+                SlingClient.class,
+                getConfiguration().getAdminUser(),
+                getConfiguration().getAdminPassword(),
+                customizers);
     }
 
     /**
@@ -151,6 +157,9 @@ public abstract class AbstractInstance implements Instance {
      */
     @Override
     public <T extends SlingClient> T getAdminClient(Class<T> clientClass) {
-        return getClient(clientClass, getConfiguration().getAdminUser(), getConfiguration().getAdminPassword());
+        return getClient(
+                clientClass,
+                getConfiguration().getAdminUser(),
+                getConfiguration().getAdminPassword());
     }
 }
