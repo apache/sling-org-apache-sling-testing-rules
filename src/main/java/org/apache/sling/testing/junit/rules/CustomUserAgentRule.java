@@ -18,7 +18,7 @@
  */
 package org.apache.sling.testing.junit.rules;
 
-import org.apache.http.client.HttpClient;
+import org.apache.hc.client5.http.classic.HttpClient;
 import org.apache.sling.testing.clients.SlingClient;
 import org.apache.sling.testing.clients.SystemPropertiesConfig;
 import org.apache.sling.testing.clients.interceptors.UserAgentHolder;
