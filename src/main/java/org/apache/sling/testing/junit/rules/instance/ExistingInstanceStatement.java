@@ -1,30 +1,32 @@
 /*
- * Licensed to the Apache Software Foundation (ASF) under one or more
- * contributor license agreements. See the NOTICE file distributed with this
- * work for additional information regarding copyright ownership. The ASF
- * licenses this file to You under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *   http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
- * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
- * License for the specific language governing permissions and limitations under
- * the License.
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
  */
 package org.apache.sling.testing.junit.rules.instance;
 
-import org.apache.sling.testing.junit.rules.instance.util.ConfigurationPool;
+import java.util.List;
+
 import org.apache.sling.testing.clients.instance.InstanceConfiguration;
+import org.apache.sling.testing.junit.rules.instance.util.ConfigurationPool;
 import org.junit.Assume;
 import org.junit.runner.Description;
 import org.junit.runners.model.Statement;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.List;
 
 class ExistingInstanceStatement extends Statement {
 
@@ -44,8 +46,8 @@ class ExistingInstanceStatement extends Statement {
 
     private final InstanceConfiguration defaultConfiguration;
 
-    public ExistingInstanceStatement(Description description, Statement statement,
-                                     String runMode, InstanceConfiguration defaultConfiguration) {
+    public ExistingInstanceStatement(
+            Description description, Statement statement, String runMode, InstanceConfiguration defaultConfiguration) {
         this.description = description;
         this.statement = statement;
         this.runMode = runMode;
@@ -69,8 +71,11 @@ class ExistingInstanceStatement extends Statement {
         if (this.index == null) {
             Assume.assumeNotNull(this.defaultConfiguration);
             this.configuration = defaultConfiguration;
-            logger.info("Using default InstanceConfiguration provided (URL: {}, runmode: {}) for test {}",
-                    configuration.getUrl(), configuration.getRunmode(), description);
+            logger.info(
+                    "Using default InstanceConfiguration provided (URL: {}, runmode: {}) for test {}",
+                    configuration.getUrl(),
+                    configuration.getRunmode(),
+                    description);
         }
     }
 
@@ -91,7 +96,11 @@ class ExistingInstanceStatement extends Statement {
             }
 
             // The configuration is valid, save the index
-            logger.info("InstanceConfiguration (URL: {}, runmode: {}) found for test {}", configuration.getUrl(), runMode, description);
+            logger.info(
+                    "InstanceConfiguration (URL: {}, runmode: {}) found for test {}",
+                    configuration.getUrl(),
+                    runMode,
+                    description);
 
             takeQuickstart(i);
 
@@ -115,5 +124,4 @@ class ExistingInstanceStatement extends Statement {
     public InstanceConfiguration getConfiguration() {
         return configuration;
     }
-
 }
